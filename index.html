@@ -17,6 +17,34 @@
   <style>
     body { font-family: system-ui, -apple-system, sans-serif; background: #f0fdf4; }
     .emerald-grad { background: linear-gradient(180deg, #065f46 0%, #064e3b 100%); }
+
+    /* Tabel Kalender Kehadiran Wali Murid */
+    table.att-calendar { width: 100%; border-collapse: collapse; table-layout: fixed; }
+    table.att-calendar thead th {
+      background: #047857; color: #fff; padding: 8px 4px;
+      font-size: 0.78rem; font-weight: 600; text-align: center;
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+    table.att-calendar thead th:last-child { background: #991b1b; }
+    table.att-calendar tbody td {
+      height: 68px; vertical-align: top; padding: 5px;
+      border: 1px solid #d1fae5; background: #fff; font-size: 0.78rem;
+    }
+    table.att-calendar tbody td.att-empty { background: #f8fafc; }
+    table.att-calendar tbody td.att-today { background: #ecfdf5; outline: 2px solid #059669; outline-offset: -2px; }
+    table.att-calendar tbody td:last-child .att-day-num { color: #dc2626; }
+    .att-day-num { font-weight: 700; color: #064e3b; line-height: 1.2; }
+    .att-code-badge {
+      display: inline-flex; align-items: center; justify-content: center;
+      margin-top: 4px; min-width: 26px; padding: 2px 6px;
+      border-radius: 6px; font-weight: 800; font-size: 0.75rem;
+    }
+    .att-H { background: #d1fae5; color: #065f46; border: 1px solid #6ee7b7; }
+    .att-I { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+    .att-S { background: #dbeafe; color: #1e40af; border: 1px solid #93c5fd; }
+    .att-A { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+    .att-pending { font-size: 0.65rem; color: #b45309; font-weight: 600; margin-top: 2px; }
+
     @media print {
       body * { visibility: hidden; }
       #printArea, #printArea * { visibility: visible; }
@@ -123,7 +151,7 @@
 
       <main class="p-4 sm:p-5 space-y-5 max-w-7xl w-full mx-auto">
 
-        <!-- PANEL: DASHBOARD (Profil & Foto Guru / Siswa) -->
+        <!-- PANEL: DASHBOARD -->
         <section id="panel-dashboard" class="hidden space-y-4">
           <div class="bg-white rounded-2xl shadow-sm border border-emerald-100 p-5 flex flex-col md:flex-row items-center md:items-start gap-6">
             <div class="relative shrink-0">
@@ -208,7 +236,7 @@
           </div>
         </section>
 
-        <!-- PANEL: SISWA (Hanya Admin yang bisa Input/Edit/Delete) -->
+        <!-- PANEL: SISWA -->
         <section id="panel-siswa" class="hidden space-y-4">
           <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
             <div class="bg-white rounded-xl p-4 shadow-sm border border-emerald-100"><p class="text-xs text-slate-500">Siswa Aktif</p><p id="statSiswaAktif" class="text-2xl font-bold text-emerald-700 mt-1">0</p></div>
@@ -287,7 +315,7 @@
           </div>
         </section>
 
-        <!-- PANEL: TENAGA KEPENDIDIKAN (Tanpa Sertifikasi & Tugas Tambahan Lainnya) -->
+        <!-- PANEL: TENAGA KEPENDIDIKAN -->
         <section id="panel-tendik" class="hidden bg-white rounded-xl shadow-sm border border-emerald-100 p-4 space-y-4">
           <div class="flex flex-wrap justify-between items-center gap-2">
             <input id="searchTendik" oninput="renderTendik()" type="text" placeholder="Cari nama / NIK / peran tendik..." class="text-sm border rounded-lg px-3 py-1.5" />
@@ -318,7 +346,7 @@
           </div>
         </section>
 
-        <!-- PANEL: KENAIKAN KELAS & ALUMNI (Hanya Admin + Opsi Tinggal Kelas) -->
+        <!-- PANEL: KENAIKAN KELAS & ALUMNI -->
         <section id="panel-kenaikan" class="hidden bg-white rounded-xl shadow-sm border border-emerald-100 p-5 space-y-5">
           <div>
             <h2 class="font-bold text-emerald-900">Proses Kenaikan Kelas, Tinggal Kelas & Kelulusan Massal</h2>
@@ -365,7 +393,7 @@
           </div>
         </section>
 
-        <!-- PANEL: PERPUSTAKAAN DIGITAL (Dengan Counter Kunjungan, Dilihat, Didownload) -->
+        <!-- PANEL: PERPUSTAKAAN DIGITAL -->
         <section id="panel-perpustakaan" class="hidden space-y-4">
           <div class="grid grid-cols-3 gap-3">
             <div class="bg-white rounded-xl p-4 shadow-sm border border-emerald-100"><p class="text-xs text-slate-500">Total Kunjungan</p><p id="statPerpusKunjungan" class="text-2xl font-bold text-emerald-700 mt-1">0</p></div>
@@ -395,7 +423,7 @@
           </div>
         </section>
 
-        <!-- PANEL: KEUANGAN (Pos Tabungan Reguler, Edit hanya Admin & Wali Kelas) -->
+        <!-- PANEL: KEUANGAN -->
         <section id="panel-keuangan" class="hidden space-y-4">
           <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
             <div class="bg-white rounded-xl p-4 shadow-sm border border-emerald-100"><p class="text-xs text-slate-500">Koperasi</p><p id="sumKoperasi" class="text-lg font-bold text-emerald-700 mt-1">Rp 0</p></div>
@@ -427,7 +455,7 @@
           </div>
         </section>
 
-        <!-- PANEL: ABSENSI & IZIN (Dengan Rekap & Filter Tanggal / Bulan) -->
+        <!-- PANEL: ABSENSI & IZIN -->
         <section id="panel-absensi" class="hidden space-y-4">
           <div class="bg-white rounded-xl shadow-sm border border-emerald-100 p-4 space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
@@ -448,11 +476,49 @@
               </div>
             </div>
             <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 text-center">
-              <div class="rounded-lg bg-emerald-50 p-3 border border-emerald-100"><p class="text-[11px] text-slate-500">Hadir</p><p id="absStatH" class="text-xl font-bold text-emerald-700">0</p></div>
-              <div class="rounded-lg bg-amber-50 p-3 border border-amber-100"><p class="text-[11px] text-slate-500">Izin</p><p id="absStatI" class="text-xl font-bold text-amber-600">0</p></div>
-              <div class="rounded-lg bg-blue-50 p-3 border border-blue-100"><p class="text-[11px] text-slate-500">Sakit</p><p id="absStatS" class="text-xl font-bold text-blue-600">0</p></div>
-              <div class="rounded-lg bg-red-50 p-3 border border-red-100"><p class="text-[11px] text-slate-500">Alpa</p><p id="absStatA" class="text-xl font-bold text-red-600">0</p></div>
+              <div class="rounded-lg bg-emerald-50 p-3 border border-emerald-100"><p class="text-[11px] text-slate-500">Hadir (H)</p><p id="absStatH" class="text-xl font-bold text-emerald-700">0</p></div>
+              <div class="rounded-lg bg-amber-50 p-3 border border-amber-100"><p class="text-[11px] text-slate-500">Ijin (I)</p><p id="absStatI" class="text-xl font-bold text-amber-600">0</p></div>
+              <div class="rounded-lg bg-blue-50 p-3 border border-blue-100"><p class="text-[11px] text-slate-500">Sakit (S)</p><p id="absStatS" class="text-xl font-bold text-blue-600">0</p></div>
+              <div class="rounded-lg bg-red-50 p-3 border border-red-100"><p class="text-[11px] text-slate-500">Alpa (A)</p><p id="absStatA" class="text-xl font-bold text-red-600">0</p></div>
               <div class="rounded-lg bg-slate-900 text-white p-3"><p class="text-[11px] text-slate-300">% Kehadiran</p><p id="absStatPct" class="text-xl font-bold text-amber-400">0%</p></div>
+            </div>
+          </div>
+
+          <!-- KALENDER OTOMATIS KHUSUS WALI MURID (Nama Hari di Atas, Tanggal & Kode H/I/S/A di Bawah) -->
+          <div id="waliCalendarWrap" class="hidden bg-white rounded-xl shadow-sm border border-emerald-100 overflow-hidden">
+            <div class="bg-emerald-800 text-white px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 id="waliCalTitle" class="font-bold text-sm">Kalender Kehadiran</h3>
+                <p id="waliCalSub" class="text-[11px] text-emerald-100">Kode: H = Hadir, I = Ijin, S = Sakit, A = Alpa</p>
+              </div>
+              <div class="flex items-center gap-1.5 text-xs">
+                <button type="button" onclick="shiftAbsMonth(-1)" class="bg-white/15 hover:bg-white/25 px-2.5 py-1 rounded font-semibold">&laquo; Seb</button>
+                <button type="button" onclick="jumpAbsToday()" class="bg-amber-500 hover:bg-amber-600 text-white px-2.5 py-1 rounded font-semibold">Bulan Ini</button>
+                <button type="button" onclick="shiftAbsMonth(1)" class="bg-white/15 hover:bg-white/25 px-2.5 py-1 rounded font-semibold">Ber &raquo;</button>
+              </div>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="att-calendar">
+                <thead>
+                  <tr>
+                    <th>Senin</th>
+                    <th>Selasa</th>
+                    <th>Rabu</th>
+                    <th>Kamis</th>
+                    <th>Jumat</th>
+                    <th>Sabtu</th>
+                    <th>Minggu</th>
+                  </tr>
+                </thead>
+                <tbody id="waliCalendarBody"></tbody>
+              </table>
+            </div>
+            <div class="px-4 py-2.5 bg-emerald-50/60 border-t border-emerald-100 flex flex-wrap items-center gap-3 text-[11px]">
+              <span class="font-semibold text-emerald-950">Keterangan Kode:</span>
+              <span class="att-code-badge att-H !mt-0">H = Hadir</span>
+              <span class="att-code-badge att-I !mt-0">I = Ijin</span>
+              <span class="att-code-badge att-S !mt-0">S = Sakit</span>
+              <span class="att-code-badge att-A !mt-0">A = Alpa</span>
             </div>
           </div>
 
@@ -479,7 +545,7 @@
           </div>
         </section>
 
-        <!-- PANEL: NILAI HARIAN (Admin & Semua Guru bisa edit) -->
+        <!-- PANEL: NILAI HARIAN -->
         <section id="panel-nilai" class="hidden bg-white rounded-xl shadow-sm border border-emerald-100 p-4 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <h2 class="font-bold text-emerald-900 text-sm">Update Nilai Harian & Raport Digital</h2>
@@ -510,7 +576,7 @@
           </div>
         </section>
 
-        <!-- PANEL: KEJADIAN KHUSUS & INFO (Admin & Wali Kelas yang bisa input) -->
+        <!-- PANEL: KEJADIAN KHUSUS & INFO -->
         <section id="panel-kejadian" class="hidden bg-white rounded-xl shadow-sm border border-emerald-100 p-4 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <h2 class="font-bold text-emerald-900 text-sm">Catatan Kejadian Khusus, Prestasi & Info Madrasah</h2>
@@ -519,9 +585,8 @@
           <div id="listKejadian" class="grid md:grid-cols-2 gap-3"></div>
         </section>
 
-        <!-- PANEL: LAPORAN & EKSPOR (Khusus Admin) -->
+        <!-- PANEL: LAPORAN & EKSPOR -->
         <section id="panel-laporan" class="hidden space-y-5">
-          <!-- 1. Ekspor Data Siswa, Guru, Tendik (Pilih Kolom) -->
           <div class="bg-white rounded-xl shadow-sm border border-emerald-100 p-5 space-y-4">
             <div>
               <h2 class="font-bold text-emerald-950 text-base">1. Download Excel / PDF Data (Pilih Kolom)</h2>
@@ -562,7 +627,6 @@
             </div>
           </div>
 
-          <!-- 2. Cetak / Save PDF Rekap Kehadiran Siswa -->
           <div class="bg-white rounded-xl shadow-sm border border-emerald-100 p-5 space-y-4">
             <div>
               <h2 class="font-bold text-emerald-950 text-base">2. Cetak / Save PDF Rekap Kehadiran Siswa</h2>
@@ -605,7 +669,6 @@
             <button type="button" onclick="printRekapAbsensiPdf()" class="bg-amber-500 hover:bg-amber-600 text-white text-xs font-semibold px-4 py-2 rounded-lg">Cetak / Save PDF Rekap Kehadiran</button>
           </div>
 
-          <!-- 3. Cetak / Save PDF Rekap Perpustakaan Digital -->
           <div class="bg-white rounded-xl shadow-sm border border-emerald-100 p-5 space-y-3">
             <div>
               <h2 class="font-bold text-emerald-950 text-base">3. Cetak / Save PDF Rekap Perpustakaan Digital</h2>
@@ -615,10 +678,9 @@
           </div>
         </section>
 
-        <!-- AREA KHUSUS CETAK / SAVE PDF -->
         <div id="printArea" class="hidden"></div>
 
-        <!-- PANEL: KELOLA AKUN & RESET PASSWORD (Khusus Admin) -->
+        <!-- PANEL: KELOLA AKUN & RESET PASSWORD -->
         <section id="panel-users" class="hidden bg-white rounded-xl shadow-sm border border-emerald-100 p-4 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
@@ -741,7 +803,6 @@
         </div>
       </div>
 
-      <!-- RIWAYAT PENDIDIKAN GURU -->
       <div id="wrapRiwayatPendidikan" class="border-t pt-3 space-y-2">
         <h4 class="text-xs font-bold text-emerald-900 uppercase">Riwayat Pendidikan (SD/MI – Ijazah Terakhir)</h4>
         <div class="overflow-x-auto">
@@ -760,7 +821,6 @@
         </div>
       </div>
 
-      <!-- UPLOAD DOKUMEN GURU -->
       <div id="wrapDokumenGuru" class="border-t pt-3 space-y-2">
         <h4 class="text-xs font-bold text-emerald-900 uppercase">Upload Dokumen Guru (Link Google Drive / File)</h4>
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 text-xs">
@@ -986,6 +1046,10 @@
       "Al Qur'an Hadis", "Aqidah Akhlak", "Fikih", "SKI", "Pendidikan Pancasila",
       "Bahasa Arab", "Bahasa Indonesia", "Matematika", "IPAS", "PJOK",
       "SBdP", "Bahasa Inggris", "Bahasa Jawa", "BTA", "Ke NU an"
+    ];
+    const MONTH_NAMES_ID = [
+      "Januari", "Februari", "Maret", "April", "Mei", "Juni",
+      "Juli", "Agustus", "September", "Oktober", "November", "Desember"
     ];
 
     let dbUsers = [
@@ -1255,7 +1319,6 @@
           ['Alamat', g.Alamat || '-'],
           ['Pendidikan Terakhir', g.Ijazah_Terakhir || '-']
         ];
-        // Rekap L/P sesuai kelas yang diampu guru
         const kelasDiampu = String(g.Mengajar_Kelas || '').split(',').map(k => k.trim()).filter(Boolean);
         const aktif = dbSiswa.filter(s => s.Status === 'Aktif');
         const tbodyGuruKls = document.getElementById('tbodyDashGuruKelasLP');
@@ -1276,7 +1339,6 @@
           ['Total Guru', dbGuru.length],
           ['Total Tendik', dbTendik.length]
         ];
-        // Rekap L/P Admin
         const aktif = dbSiswa.filter(s => s.Status === 'Aktif');
         const sL = aktif.filter(s => String(s.Jenis_Kelamin).toUpperCase().startsWith('L')).length;
         const sP = aktif.filter(s => String(s.Jenis_Kelamin).toUpperCase().startsWith('P')).length;
@@ -1757,7 +1819,80 @@
       await postApi('saveKeuangan', data); closeModal('modalKeuangan'); renderKeuangan();
     }
 
-    // ABSENSI & REKAP
+    // ABSENSI, KALENDER OTOMATIS & REKAP
+    function statusToCode(status) {
+      const st = String(status || '').trim().toLowerCase();
+      if (st === 'hadir' || st === 'h') return 'H';
+      if (st === 'izin' || st === 'ijin' || st === 'i') return 'I';
+      if (st === 'sakit' || st === 'ijin sakit' || st === 's') return 'S';
+      if (st === 'alpa' || st === 'alpha' || st === 'a') return 'A';
+      return '';
+    }
+
+    function shiftAbsMonth(delta) {
+      const el = document.getElementById('absFilterBulan');
+      const cur = el.value || new Date().toISOString().slice(0, 7);
+      const [y, m] = cur.split('-').map(Number);
+      const d = new Date(y, m - 1 + delta, 1);
+      el.value = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+      renderAbsensi();
+    }
+
+    function jumpAbsToday() {
+      document.getElementById('absFilterBulan').value = new Date().toISOString().slice(0, 7);
+      renderAbsensi();
+    }
+
+    function renderWaliCalendar(fBulan, myRecords) {
+      const wrap = document.getElementById('waliCalendarWrap');
+      const tbody = document.getElementById('waliCalendarBody');
+      if (!wrap || !tbody) return;
+      if (!fBulan) { wrap.classList.add('hidden'); return; }
+      wrap.classList.remove('hidden');
+
+      const [yr, mo] = fBulan.split('-').map(Number);
+      const firstDayJS = new Date(yr, mo - 1, 1).getDay();
+      const firstDay = (firstDayJS === 0) ? 6 : firstDayJS - 1;
+      const daysInMonth = new Date(yr, mo, 0).getDate();
+
+      const byDate = {};
+      myRecords.forEach(r => { byDate[fmtDate(r.Tanggal)] = r; });
+
+      const todayObj = new Date();
+      const todayStr = `${todayObj.getFullYear()}-${String(todayObj.getMonth() + 1).padStart(2, '0')}-${String(todayObj.getDate()).padStart(2, '0')}`;
+
+      document.getElementById('waliCalTitle').textContent = `Kalender Kehadiran — ${MONTH_NAMES_ID[mo - 1]} ${yr}`;
+      const mySiswa = dbSiswa.find(s => String(s.NIS_Lokal) === String(currentUser.nis));
+      document.getElementById('waliCalSub').textContent = `${mySiswa?.Nama_Siswa || currentUser.name} (Kelas ${mySiswa?.Kelas || '-'}) • Kode: H, I, S, A`;
+
+      let day = 1;
+      const rows = [];
+      for (let r = 0; r < 6; r++) {
+        let cells = '';
+        for (let c = 0; c < 7; c++) {
+          if ((r === 0 && c < firstDay) || day > daysInMonth) {
+            cells += `<td class="att-empty"></td>`;
+          } else {
+            const tglStr = `${fBulan}-${String(day).padStart(2, '0')}`;
+            const rec = byDate[tglStr];
+            const code = rec ? statusToCode(rec.Status) : '';
+            const isToday = tglStr === todayStr ? 'att-today' : '';
+            const badgeHtml = code
+              ? `<span class="att-code-badge att-${code}" title="${rec.Status}${rec.Keterangan ? ' - ' + rec.Keterangan : ''}">${code}</span>`
+              : '';
+            const pendingHtml = (rec && rec.ValidasiGuru === 'Menunggu')
+              ? `<div class="att-pending">Menunggu</div>`
+              : '';
+            cells += `<td class="${isToday}"><div class="att-day-num">${day}</div>${badgeHtml}${pendingHtml}</td>`;
+            day++;
+          }
+        }
+        rows.push(`<tr>${cells}</tr>`);
+        if (day > daysInMonth) break;
+      }
+      tbody.innerHTML = rows.join('');
+    }
+
     function renderAbsensi() {
       const mode = document.getElementById('absMode').value;
       document.getElementById('absFilterBulan').classList.toggle('hidden', mode !== 'bulan');
@@ -1767,11 +1902,14 @@
       const fKls = document.getElementById('absFilterKelas').value;
       const fSis = document.getElementById('absFilterSiswa').value;
 
+      const waliCalWrap = document.getElementById('waliCalendarWrap');
       if (isWaliMurid() && mode === 'bulan' && fBulan) {
         const [yr, mo] = fBulan.split('-').map(Number);
         const daysInMonth = new Date(yr, mo, 0).getDate();
         const mySiswa = dbSiswa.find(s => String(s.NIS_Lokal) === String(currentUser.nis)) || { Nama_Siswa: currentUser.name, Kelas: '-' };
         const myRecords = dbAbsensi.filter(a => String(a.NIS) === String(currentUser.nis) && fmtDate(a.Tanggal).startsWith(fBulan));
+        renderWaliCalendar(fBulan, myRecords);
+
         const byDate = {};
         myRecords.forEach(r => { byDate[fmtDate(r.Tanggal)] = r; });
 
@@ -1780,18 +1918,17 @@
         for (let d = 1; d <= daysInMonth; d++) {
           const tglStr = `${fBulan}-${String(d).padStart(2, '0')}`;
           const rec = byDate[tglStr];
-          const status = rec ? rec.Status : '';
-          let code = '-';
+          const code = rec ? statusToCode(rec.Status) : '';
           let badgeCls = 'text-slate-400';
-          if (status === 'Hadir') { code = 'H'; badgeCls = 'bg-emerald-100 text-emerald-800 font-bold px-2 py-0.5 rounded'; h++; }
-          else if (status === 'Izin') { code = 'I'; badgeCls = 'bg-amber-100 text-amber-800 font-bold px-2 py-0.5 rounded'; iz++; }
-          else if (status === 'Sakit') { code = 'S'; badgeCls = 'bg-blue-100 text-blue-800 font-bold px-2 py-0.5 rounded'; sk++; }
-          else if (status === 'Alpa') { code = 'A'; badgeCls = 'bg-red-100 text-red-800 font-bold px-2 py-0.5 rounded'; al++; }
+          if (code === 'H') { badgeCls = 'att-code-badge att-H !mt-0'; h++; }
+          else if (code === 'I') { badgeCls = 'att-code-badge att-I !mt-0'; iz++; }
+          else if (code === 'S') { badgeCls = 'att-code-badge att-S !mt-0'; sk++; }
+          else if (code === 'A') { badgeCls = 'att-code-badge att-A !mt-0'; al++; }
 
           rows.push(`<tr>
             <td class="p-2.5 text-xs font-mono">${tglStr}</td>
             <td class="p-2.5 font-medium">${mySiswa.Nama_Siswa} (${mySiswa.Kelas})</td>
-            <td class="p-2.5 text-center text-xs"><span class="${badgeCls}">${code}</span></td>
+            <td class="p-2.5 text-center text-xs"><span class="${badgeCls}">${code || '-'}</span></td>
             <td class="p-2.5 text-xs">${rec?.Keterangan || ''}</td>
             <td class="p-2.5 text-center text-xs">${rec?.ValidasiGuru || '-'}</td>
             <td class="p-2.5 text-center">-</td>
@@ -1808,6 +1945,8 @@
         return;
       }
 
+      if (waliCalWrap) waliCalWrap.classList.add('hidden');
+
       const list = dbAbsensi.filter(a => {
         const tglClean = fmtDate(a.Tanggal);
         if (isWaliMurid()) return String(a.NIS) === String(currentUser.nis);
@@ -1818,10 +1957,10 @@
         return true;
       });
 
-      const h = list.filter(x => x.Status === 'Hadir').length;
-      const iz = list.filter(x => x.Status === 'Izin').length;
-      const sk = list.filter(x => x.Status === 'Sakit').length;
-      const al = list.filter(x => x.Status === 'Alpa').length;
+      const h = list.filter(x => statusToCode(x.Status) === 'H').length;
+      const iz = list.filter(x => statusToCode(x.Status) === 'I').length;
+      const sk = list.filter(x => statusToCode(x.Status) === 'S').length;
+      const al = list.filter(x => statusToCode(x.Status) === 'A').length;
       const pct = list.length ? Math.round((h / list.length) * 100) : 0;
       document.getElementById('absStatH').textContent = h;
       document.getElementById('absStatI').textContent = iz;
@@ -1829,21 +1968,24 @@
       document.getElementById('absStatA').textContent = al;
       document.getElementById('absStatPct').textContent = pct + '%';
 
-      tbodyAbsensi.innerHTML = list.map(a => `
+      tbodyAbsensi.innerHTML = list.map(a => {
+        const code = statusToCode(a.Status);
+        return `
         <tr>
           <td class="p-2.5 text-xs">${fmtDate(a.Tanggal)}</td>
           <td class="p-2.5 font-medium">${a.Nama} (${a.Kelas})</td>
-          <td class="p-2.5 text-center text-xs">${a.Status}</td>
+          <td class="p-2.5 text-center text-xs"><span class="att-code-badge att-${code} !mt-0">${code || a.Status}</span></td>
           <td class="p-2.5 text-xs">${a.Keterangan||''}</td>
           <td class="p-2.5 text-center text-xs">${a.ValidasiGuru==='Menunggu'&&canEditAbsensi()?`<button type="button" onclick="validasiIzin('${a.ID}')" class="bg-emerald-600 text-white px-2 py-0.5 rounded">Setujui</button>`:a.ValidasiGuru}</td>
           <td class="p-2.5 text-center">${canEditAbsensi() ? `<button type="button" onclick="editAbsensi('${a.ID}')" class="text-xs text-emerald-700 font-semibold hover:underline">Edit</button>` : '-'}</td>
-        </tr>`).join('') || `<tr><td colspan="6" class="p-4 text-center text-slate-400">Tidak ada data kehadiran pada periode ini.</td></tr>`;
+        </tr>`;
+      }).join('') || `<tr><td colspan="6" class="p-4 text-center text-slate-400">Tidak ada data kehadiran pada periode ini.</td></tr>`;
     }
     function populateAbsStatusSelect() {
       const sel = document.getElementById('a_Status');
       if (!sel) return;
       if (isWaliMurid()) {
-        sel.innerHTML = `<option value="Izin">Ijin</option><option value="Sakit">Ijin Sakit</option>`;
+        sel.innerHTML = `<option value="Izin">Ijin (I)</option><option value="Sakit">Sakit (S)</option>`;
       } else {
         sel.innerHTML = `<option value="Izin">Izin (I)</option><option value="Sakit">Sakit (S)</option><option value="Hadir">Hadir (H)</option><option value="Alpa">Alpa (A)</option>`;
       }
@@ -1870,6 +2012,10 @@
       const data = { ID: editingAbsId || ('ABS'+Date.now()), Tanggal: a_Tgl.value, NIS: s.NIS_Lokal, Nama: s.Nama_Siswa, Kelas: s.Kelas, Status: a_Status.value, Keterangan: a_Ket.value, ValidasiGuru: isWaliMurid() ? 'Menunggu' : 'Disetujui' };
       const i = dbAbsensi.findIndex(x => x.ID === data.ID);
       if (i >= 0) dbAbsensi[i] = data; else dbAbsensi.unshift(data);
+      if (isWaliMurid() && data.Tanggal) {
+        document.getElementById('absMode').value = 'bulan';
+        document.getElementById('absFilterBulan').value = String(data.Tanggal).slice(0, 7);
+      }
       await postApi('saveAbsensi', data); closeModal('modalAbsensi'); renderAbsensi();
     }
     async function validasiIzin(id) { const a = dbAbsensi.find(x => x.ID === id); if (a) { a.ValidasiGuru = 'Disetujui'; await postApi('saveAbsensi', a); renderAbsensi(); } }
@@ -1957,7 +2103,7 @@
       await postApi('saveNilai', data); closeModal('modalNilai'); renderNilai();
     }
 
-    // KEJADIAN KHUSUS (Sasaran: "Semua", satu NISN, atau beberapa NISN pisah koma)
+    // KEJADIAN KHUSUS
     function renderKejadian() {
       const list = dbKejadian.filter(j => {
         if (!isWaliMurid()) return true;
@@ -2143,18 +2289,18 @@
         return !bln || tglClean.startsWith(bln);
       });
 
-      const h = list.filter(x => x.Status === 'Hadir').length;
-      const iz = list.filter(x => x.Status === 'Izin').length;
-      const sk = list.filter(x => x.Status === 'Sakit').length;
-      const al = list.filter(x => x.Status === 'Alpa').length;
+      const h = list.filter(x => statusToCode(x.Status) === 'H').length;
+      const iz = list.filter(x => statusToCode(x.Status) === 'I').length;
+      const sk = list.filter(x => statusToCode(x.Status) === 'S').length;
+      const al = list.filter(x => statusToCode(x.Status) === 'A').length;
       const pct = list.length ? Math.round((h / list.length) * 100) : 0;
-      const summary = `<div style="margin-bottom:10px; font-size:11px;"><b>Ringkasan:</b> Hadir: ${h} | Izin: ${iz} | Sakit: ${sk} | Alpa: ${al} | Persentase Kehadiran: <b>${pct}%</b></div>`;
+      const summary = `<div style="margin-bottom:10px; font-size:11px;"><b>Ringkasan:</b> Hadir (H): ${h} | Ijin (I): ${iz} | Sakit (S): ${sk} | Alpa (A): ${al} | Persentase Kehadiran: <b>${pct}%</b></div>`;
       const trs = list.map((a, i) => `<tr>
         <td style="border:1px solid #ccc; padding:4px; text-align:center; font-size:10px;">${i+1}</td>
         <td style="border:1px solid #ccc; padding:4px; font-size:10px;">${fmtDate(a.Tanggal)}</td>
         <td style="border:1px solid #ccc; padding:4px; font-size:10px;">${a.Nama}</td>
         <td style="border:1px solid #ccc; padding:4px; text-align:center; font-size:10px;">${a.Kelas}</td>
-        <td style="border:1px solid #ccc; padding:4px; text-align:center; font-size:10px;">${a.Status}</td>
+        <td style="border:1px solid #ccc; padding:4px; text-align:center; font-size:10px;">${statusToCode(a.Status) || a.Status}</td>
         <td style="border:1px solid #ccc; padding:4px; font-size:10px;">${a.Keterangan||''}</td>
         <td style="border:1px solid #ccc; padding:4px; text-align:center; font-size:10px;">${a.ValidasiGuru||'-'}</td>
       </tr>`).join('');
@@ -2163,7 +2309,7 @@
         <th style="border:1px solid #999; padding:5px; background:#ecfdf5; font-size:10px;">Tanggal</th>
         <th style="border:1px solid #999; padding:5px; background:#ecfdf5; font-size:10px;">Nama Siswa</th>
         <th style="border:1px solid #999; padding:5px; background:#ecfdf5; font-size:10px;">Kls</th>
-        <th style="border:1px solid #999; padding:5px; background:#ecfdf5; font-size:10px;">Status</th>
+        <th style="border:1px solid #999; padding:5px; background:#ecfdf5; font-size:10px;">Kode</th>
         <th style="border:1px solid #999; padding:5px; background:#ecfdf5; font-size:10px;">Keterangan</th>
         <th style="border:1px solid #999; padding:5px; background:#ecfdf5; font-size:10px;">Validasi</th>
       </tr></thead><tbody>${trs || '<tr><td colspan="7" style="text-align:center;padding:8px;">Tidak ada data kehadiran pada periode ini.</td></tr>'}</tbody></table>`;
