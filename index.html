@@ -431,10 +431,51 @@
             <div class="bg-white rounded-xl p-4 shadow-sm border border-emerald-100"><p class="text-xs text-slate-500">Tabungan Wisata</p><p id="sumWisata" class="text-lg font-bold text-amber-600 mt-1">Rp 0</p></div>
             <div class="bg-white rounded-xl p-4 shadow-sm border border-emerald-100"><p class="text-xs text-slate-500">Infaq Ma'arif</p><p id="sumInfaq" class="text-lg font-bold text-blue-700 mt-1">Rp 0</p></div>
           </div>
+
+          <div id="keuBulkWrap" class="hidden bg-white rounded-xl shadow-sm border border-emerald-100 p-4 space-y-3">
+            <div class="flex flex-wrap items-end gap-3 text-sm">
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Kelas</label>
+                <select id="keuFilterKelas" onchange="renderKeuangan()" class="border rounded-lg px-3 py-1.5">
+                  <option value="1">Kelas 1</option><option value="2">Kelas 2</option><option value="3">Kelas 3</option>
+                  <option value="4">Kelas 4</option><option value="5">Kelas 5</option><option value="6">Kelas 6</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Pilihan Pos</label>
+                <select id="keuFilterPos" onchange="renderKeuangan()" class="border rounded-lg px-3 py-1.5">
+                  <option>Koperasi</option>
+                  <option>Tabungan Reguler</option>
+                  <option>Tabungan Wisata</option>
+                  <option>Infaq Ma'arif</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Tanggal</label>
+                <input id="keuTanggalBulk" type="date" class="border rounded-lg px-3 py-1.5" />
+              </div>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-sm text-left border-collapse">
+                <thead class="bg-emerald-50 text-emerald-900">
+                  <tr>
+                    <th class="p-2.5 border-b w-10 text-center">No</th>
+                    <th class="p-2.5 border-b">Siswa</th>
+                    <th class="p-2.5 border-b text-center">Setor / Tarik</th>
+                    <th class="p-2.5 border-b text-right">Nominal (Rp)</th>
+                  </tr>
+                </thead>
+                <tbody id="tbodyKeuanganBulk" class="divide-y divide-slate-100"></tbody>
+              </table>
+            </div>
+            <div class="text-right">
+              <button type="button" onclick="saveKeuanganBulk()" class="bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold px-5 py-2.5 rounded-lg shadow">Simpan Transaksi Keuangan</button>
+            </div>
+          </div>
+
           <div class="bg-white rounded-xl shadow-sm border border-emerald-100 p-4 space-y-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <h2 class="font-bold text-emerald-900 text-sm">Riwayat Transaksi Keuangan</h2>
-              <button id="btnAddKeuangan" type="button" onclick="openKeuanganModal()" class="bg-emerald-700 text-white text-xs font-semibold px-3 py-2 rounded-lg">+ Catat Transaksi</button>
             </div>
             <div class="overflow-x-auto">
               <table class="w-full text-sm text-left border-collapse">
@@ -446,7 +487,6 @@
                     <th class="p-2.5 border-b">Jenis</th>
                     <th class="p-2.5 border-b text-right">Nominal</th>
                     <th class="p-2.5 border-b">Keterangan</th>
-                    <th class="p-2.5 border-b text-center">Aksi</th>
                   </tr>
                 </thead>
                 <tbody id="tbodyKeuangan" class="divide-y divide-slate-100"></tbody>
@@ -519,6 +559,34 @@
               <span class="att-code-badge att-I !mt-0">I = Ijin</span>
               <span class="att-code-badge att-S !mt-0">S = Sakit</span>
               <span class="att-code-badge att-A !mt-0">A = Alpa</span>
+            </div>
+          </div>
+
+          <div id="absBulkWrap" class="hidden bg-white rounded-xl shadow-sm border border-emerald-100 p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="font-bold text-emerald-900 text-sm">Input Kehadiran 1 Kelas (Otomatis Hadir)</h3>
+              <div class="flex flex-wrap gap-2 text-xs">
+                <select id="absBulkKelas" onchange="renderAbsBulk()" class="border rounded-lg px-2.5 py-1.5">
+                  <option value="1">Kelas 1</option><option value="2">Kelas 2</option><option value="3">Kelas 3</option>
+                  <option value="4">Kelas 4</option><option value="5">Kelas 5</option><option value="6">Kelas 6</option>
+                </select>
+                <input id="absBulkTgl" type="date" onchange="renderAbsBulk()" class="border rounded-lg px-2.5 py-1.5" />
+              </div>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-sm text-left border-collapse">
+                <thead class="bg-emerald-50 text-emerald-900">
+                  <tr>
+                    <th class="p-2 border-b w-10 text-center">No</th>
+                    <th class="p-2 border-b">Nama Siswa</th>
+                    <th class="p-2 border-b text-center">Status Kehadiran</th>
+                  </tr>
+                </thead>
+                <tbody id="tbodyAbsBulk" class="divide-y divide-slate-100"></tbody>
+              </table>
+            </div>
+            <div class="text-right">
+              <button type="button" onclick="saveAbsBulk()" class="bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold px-5 py-2.5 rounded-lg shadow">Simpan Absensi</button>
             </div>
           </div>
 
@@ -1108,6 +1176,13 @@
       const g = dbGuru.find(x => String(x.NIK) === String(currentUser.nis) || String(x.Nama).toLowerCase() === String(currentUser.name).toLowerCase());
       return g && String(g.Tugas_Tambahan || '').toLowerCase().includes('wali kelas');
     };
+    const getWaliKelasNumber = () => {
+      if (!isGuru()) return '';
+      const g = dbGuru.find(x => String(x.NIK) === String(currentUser.nis) || String(x.Nama).toLowerCase() === String(currentUser.name).toLowerCase());
+      if (!g) return '';
+      const m = String(g.Tugas_Tambahan || '').match(/wali\s*kelas\s*(\d+)/i);
+      return m ? m[1] : '';
+    };
     const canEditKeuangan = () => isAdmin() || isWaliKelas();
     const canEditAbsensi = () => isAdmin() || isWaliKelas();
     const canEditKejadian = () => isAdmin() || isWaliKelas();
@@ -1191,13 +1266,17 @@
       document.getElementById('siswaAdminActions').classList.toggle('hidden', !isAdmin());
       document.getElementById('guruAdminActions').classList.toggle('hidden', !isAdmin());
       document.getElementById('tendikAdminActions').classList.toggle('hidden', !isAdmin());
-      document.getElementById('btnAddKeuangan').classList.toggle('hidden', !canEditKeuangan());
+      const btnKeu = document.getElementById('btnAddKeuangan');
+      if (btnKeu) btnKeu.classList.add('hidden');
       document.getElementById('nilaiGuruActions').classList.toggle('hidden', !canEditNilai());
       document.getElementById('btnAddNilai').classList.toggle('hidden', !canEditNilai());
       document.getElementById('btnAddKejadian').classList.toggle('hidden', !canEditKejadian());
-      document.getElementById('btnAddAbsensi').classList.toggle('hidden', !canEditAbsensi() && !isWaliMurid());
+      const btnAbs = document.getElementById('btnAddAbsensi');
+      if (btnAbs) {
+        btnAbs.classList.toggle('hidden', !isWaliMurid());
+        btnAbs.textContent = '+ Ajukan Izin / Sakit';
+      }
       document.getElementById('btnAddBuku').classList.toggle('hidden', !isAdmin());
-      document.getElementById('btnAddAbsensi').textContent = isWaliMurid() ? '+ Ajukan Izin / Sakit' : '+ Input Absen';
     }
 
     function logout() {
@@ -1209,7 +1288,13 @@
     }
 
     function buildSidebar() {
-      document.getElementById('sidebarNav').innerHTML = MENUS[currentUser.role].map(m => `
+      const listMenu = MENUS[currentUser.role].filter(m => {
+        if ((m.id === 'keuangan' || m.id === 'absensi') && isGuru() && !isWaliKelas()) {
+          return false;
+        }
+        return true;
+      });
+      document.getElementById('sidebarNav').innerHTML = listMenu.map(m => `
         <button type="button" onclick="switchTab('${m.id}')" id="nav-${m.id}" class="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg font-medium text-emerald-100 hover:bg-white/10">
           <span>${m.icon}</span> ${m.label}
         </button>
@@ -1217,6 +1302,7 @@
     }
 
     function switchTab(id) {
+      if ((id === 'keuangan' || id === 'absensi') && isGuru() && !isWaliKelas()) return alert('Menu ini hanya dapat diakses oleh Admin, Wali Kelas, dan Wali Murid.');
       if (id === 'kenaikan' && !isAdmin()) return alert('Menu Kenaikan & Alumni hanya dapat diakses oleh Admin.');
       if (id === 'users' && !isAdmin()) return alert('Menu ini hanya dapat diakses oleh Admin.');
       if (id === 'laporan' && !isAdmin()) return alert('Menu Laporan & Ekspor hanya dapat diakses oleh Admin.');
@@ -1786,7 +1872,41 @@
 
     // KEUANGAN
     function renderKeuangan() {
-      const list = dbKeuangan.filter(k => !isWaliMurid() || k.NIS === currentUser.nis);
+      const bulkWrap = document.getElementById('keuBulkWrap');
+      const selKls = document.getElementById('keuFilterKelas');
+      const tglEl = document.getElementById('keuTanggalBulk');
+      if (tglEl && !tglEl.value) tglEl.value = new Date().toISOString().slice(0, 10);
+
+      if (canEditKeuangan()) {
+        bulkWrap.classList.remove('hidden');
+        if (isWaliKelas()) {
+          selKls.value = getWaliKelasNumber() || '1';
+          selKls.disabled = true;
+        } else {
+          selKls.disabled = false;
+        }
+        const klsAktif = selKls.value;
+        const siswaKelas = dbSiswa.filter(s => s.Status === 'Aktif' && String(s.Kelas) === String(klsAktif));
+        document.getElementById('tbodyKeuanganBulk').innerHTML = siswaKelas.map((s, i) => `
+          <tr data-nis="${s.NIS_Lokal}" data-nama="${s.Nama_Siswa}" data-kelas="${s.Kelas}">
+            <td class="p-2.5 text-center text-xs">${i + 1}</td>
+            <td class="p-2.5 font-medium">${s.Nama_Siswa}<br><span class="text-[11px] text-slate-400">NIS: ${s.NIS_Lokal}</span></td>
+            <td class="p-2.5 text-center">
+              <select class="keu-bulk-jenis border rounded px-2 py-1 text-xs">
+                <option value="Bayar/Setor">Setor</option>
+                <option value="Tagihan/Tarik">Tarik</option>
+              </select>
+            </td>
+            <td class="p-2.5 text-right">
+              <input type="number" min="0" step="500" placeholder="0" class="keu-bulk-nom border rounded px-2.5 py-1 text-xs text-right w-32" />
+            </td>
+          </tr>
+        `).join('') || `<tr><td colspan="4" class="p-4 text-center text-slate-400">Tidak ada siswa aktif di kelas ${klsAktif}.</td></tr>`;
+      } else {
+        bulkWrap.classList.add('hidden');
+      }
+
+      const list = dbKeuangan.filter(k => !isWaliMurid() || String(k.NIS) === String(currentUser.nis));
       const calc = pos => list.filter(x => x.Pos === pos).reduce((sum, x) => sum + (x.Jenis === 'Bayar/Setor' ? Number(x.Nominal) : -Number(x.Nominal)), 0);
       sumKoperasi.textContent = fmtRp(calc('Koperasi'));
       sumReguler.textContent = fmtRp(calc('Tabungan Reguler'));
@@ -1797,29 +1917,44 @@
           <td class="p-2.5 text-xs">${fmtDate(k.Tanggal)}</td>
           <td class="p-2.5 font-medium">${k.Nama}</td>
           <td class="p-2.5 text-xs">${k.Pos}</td>
-          <td class="p-2.5 text-xs">${k.Jenis}</td>
+          <td class="p-2.5 text-xs">${k.Jenis === 'Bayar/Setor' ? 'Setor' : 'Tarik'}</td>
           <td class="p-2.5 text-right font-mono font-semibold">${fmtRp(k.Nominal)}</td>
           <td class="p-2.5 text-xs">${k.Keterangan||''}</td>
-          <td class="p-2.5 text-center">${canEditKeuangan() ? `<button type="button" onclick="editKeuangan('${k.ID_Trx}')" class="text-xs text-emerald-700 font-semibold hover:underline">Edit</button>` : '-'}</td>
-        </tr>`).join('') || `<tr><td colspan="7" class="p-4 text-center text-slate-400">Belum ada transaksi.</td></tr>`;
-    }
-    function openKeuanganModal() { editingKeuId = null; populateSiswaSelects(); k_Nominal.value = ''; k_Ket.value = ''; modalKeuangan.classList.remove('hidden'); }
-    function editKeuangan(id) {
-      const k = dbKeuangan.find(x => x.ID_Trx === id); if (!k) return;
-      editingKeuId = id; populateSiswaSelects();
-      k_NIS.value = k.NIS; k_Pos.value = k.Pos; k_Jenis.value = k.Jenis; k_Nominal.value = k.Nominal; k_Ket.value = k.Keterangan || '';
-      modalKeuangan.classList.remove('hidden');
-    }
-    async function saveKeuangan() {
-      if (!canEditKeuangan()) return alert('Hanya Admin dan Wali Kelas yang dapat mengedit keuangan.');
-      const s = dbSiswa.find(x => x.NIS_Lokal === k_NIS.value);
-      const data = { ID_Trx: editingKeuId || ('TRX'+Date.now()), Tanggal: new Date().toISOString().slice(0,10), NIS: s.NIS_Lokal, Nama: s.Nama_Siswa, Kelas: s.Kelas, Pos: k_Pos.value, Jenis: k_Jenis.value, Nominal: Number(k_Nominal.value), Keterangan: k_Ket.value };
-      const i = dbKeuangan.findIndex(x => x.ID_Trx === data.ID_Trx);
-      if (i >= 0) dbKeuangan[i] = data; else dbKeuangan.unshift(data);
-      await postApi('saveKeuangan', data); closeModal('modalKeuangan'); renderKeuangan();
+        </tr>`).join('') || `<tr><td colspan="6" class="p-4 text-center text-slate-400">Belum ada transaksi.</td></tr>`;
     }
 
-    // ABSENSI, KALENDER OTOMATIS & REKAP
+    async function saveKeuanganBulk() {
+      if (!canEditKeuangan()) return;
+      const pos = document.getElementById('keuFilterPos').value;
+      const tgl = document.getElementById('keuTanggalBulk').value || new Date().toISOString().slice(0, 10);
+      const rows = document.querySelectorAll('#tbodyKeuanganBulk tr[data-nis]');
+      const saved = [];
+      for (const tr of rows) {
+        const nom = Number(tr.querySelector('.keu-bulk-nom').value || 0);
+        if (nom > 0) {
+          const data = {
+            ID_Trx: 'TRX' + Date.now() + Math.floor(Math.random() * 1000),
+            Tanggal: tgl,
+            NIS: tr.dataset.nis,
+            Nama: tr.dataset.nama,
+            Kelas: tr.dataset.kelas,
+            Pos: pos,
+            Jenis: tr.querySelector('.keu-bulk-jenis').value,
+            Nominal: nom,
+            Keterangan: 'Input kelas ' + tr.dataset.kelas
+          };
+          dbKeuangan.unshift(data);
+          saved.push(data);
+          await postApi('saveKeuangan', data);
+          tr.querySelector('.keu-bulk-nom').value = '';
+        }
+      }
+      if (!saved.length) return alert('Isi nominal minimal pada satu siswa.');
+      renderKeuangan();
+      alert(`Berhasil menyimpan ${saved.length} transaksi pos ${pos}.`);
+    }
+
+        // ABSENSI, KALENDER OTOMATIS & REKAP
     function statusToCode(status) {
       const st = String(status || '').trim().toLowerCase();
       if (st === 'hadir' || st === 'h') return 'H';
@@ -1893,7 +2028,68 @@
       tbody.innerHTML = rows.join('');
     }
 
+    function renderAbsBulk() {
+      const wrap = document.getElementById('absBulkWrap');
+      if (!wrap) return;
+      if (!canEditAbsensi()) { wrap.classList.add('hidden'); return; }
+      wrap.classList.remove('hidden');
+
+      const selKls = document.getElementById('absBulkKelas');
+      const tglEl = document.getElementById('absBulkTgl');
+      if (!tglEl.value) tglEl.value = new Date().toISOString().slice(0, 10);
+      if (isWaliKelas()) {
+        selKls.value = getWaliKelasNumber() || '1';
+        selKls.disabled = true;
+      } else {
+        selKls.disabled = false;
+      }
+
+      const klsAktif = selKls.value;
+      const siswaKelas = dbSiswa.filter(s => s.Status === 'Aktif' && String(s.Kelas) === String(klsAktif));
+      document.getElementById('tbodyAbsBulk').innerHTML = siswaKelas.map((s, i) => `
+        <tr data-nis="${s.NIS_Lokal}" data-nama="${s.Nama_Siswa}" data-kelas="${s.Kelas}">
+          <td class="p-2 text-center text-xs">${i + 1}</td>
+          <td class="p-2 font-medium">${s.Nama_Siswa}</td>
+          <td class="p-2 text-center">
+            <div class="inline-flex flex-wrap gap-3 justify-center text-xs">
+              <label class="cursor-pointer"><input type="radio" name="absb_${s.NIS_Lokal}" value="Hadir" checked> Hadir</label>
+              <label class="cursor-pointer"><input type="radio" name="absb_${s.NIS_Lokal}" value="Izin"> Izin</label>
+              <label class="cursor-pointer"><input type="radio" name="absb_${s.NIS_Lokal}" value="Sakit"> Sakit</label>
+              <label class="cursor-pointer"><input type="radio" name="absb_${s.NIS_Lokal}" value="Alpa"> Alpa</label>
+            </div>
+          </td>
+        </tr>
+      `).join('') || `<tr><td colspan="3" class="p-3 text-center text-slate-400">Tidak ada siswa aktif di kelas ${klsAktif}.</td></tr>`;
+    }
+
+    async function saveAbsBulk() {
+      if (!canEditAbsensi()) return;
+      const tgl = document.getElementById('absBulkTgl').value || new Date().toISOString().slice(0, 10);
+      const rows = document.querySelectorAll('#tbodyAbsBulk tr[data-nis]');
+      if (!rows.length) return;
+      for (const tr of rows) {
+        const nis = tr.dataset.nis;
+        const st = tr.querySelector(`input[name="absb_${nis}"]:checked`)?.value || 'Hadir';
+        const data = {
+          ID: 'ABS_' + tgl + '_' + nis,
+          Tanggal: tgl,
+          NIS: nis,
+          Nama: tr.dataset.nama,
+          Kelas: tr.dataset.kelas,
+          Status: st,
+          Keterangan: '',
+          ValidasiGuru: 'Disetujui'
+        };
+        const idx = dbAbsensi.findIndex(x => fmtDate(x.Tanggal) === tgl && String(x.NIS) === String(nis));
+        if (idx >= 0) dbAbsensi[idx] = data; else dbAbsensi.unshift(data);
+        await postApi('saveAbsensi', data);
+      }
+      renderAbsensi();
+      alert(`Absensi tanggal ${tgl} berhasil disimpan.`);
+    }
+
     function renderAbsensi() {
+      renderAbsBulk();
       const mode = document.getElementById('absMode').value;
       document.getElementById('absFilterBulan').classList.toggle('hidden', mode !== 'bulan');
       document.getElementById('absFilterTgl').classList.toggle('hidden', mode !== 'hari');
@@ -2294,25 +2490,41 @@
       const sk = list.filter(x => statusToCode(x.Status) === 'S').length;
       const al = list.filter(x => statusToCode(x.Status) === 'A').length;
       const pct = list.length ? Math.round((h / list.length) * 100) : 0;
-      const summary = `<div style="margin-bottom:10px; font-size:11px;"><b>Ringkasan:</b> Hadir (H): ${h} | Ijin (I): ${iz} | Sakit (S): ${sk} | Alpa (A): ${al} | Persentase Kehadiran: <b>${pct}%</b></div>`;
-      const trs = list.map((a, i) => `<tr>
-        <td style="border:1px solid #ccc; padding:4px; text-align:center; font-size:10px;">${i+1}</td>
-        <td style="border:1px solid #ccc; padding:4px; font-size:10px;">${fmtDate(a.Tanggal)}</td>
-        <td style="border:1px solid #ccc; padding:4px; font-size:10px;">${a.Nama}</td>
-        <td style="border:1px solid #ccc; padding:4px; text-align:center; font-size:10px;">${a.Kelas}</td>
-        <td style="border:1px solid #ccc; padding:4px; text-align:center; font-size:10px;">${statusToCode(a.Status) || a.Status}</td>
-        <td style="border:1px solid #ccc; padding:4px; font-size:10px;">${a.Keterangan||''}</td>
-        <td style="border:1px solid #ccc; padding:4px; text-align:center; font-size:10px;">${a.ValidasiGuru||'-'}</td>
-      </tr>`).join('');
+      const summary = `<div style="margin-bottom:10px; font-size:11px;"><b>Ringkasan:</b> Hadir (H): ${h} | Ijin (I): ${iz} | Sakit (S): ${sk} | Alpa (A): ${al} | Persentase Kehadiran Keseluruhan: <b>${pct}%</b></div>`;
+      const bySiswa = {};
+      list.forEach(a => {
+        const key = String(a.NIS);
+        if (!bySiswa[key]) bySiswa[key] = { Nama: a.Nama, Kelas: a.Kelas, H: 0, I: 0, S: 0, A: 0 };
+        const c = statusToCode(a.Status);
+        if (c === 'H') bySiswa[key].H++;
+        else if (c === 'I') bySiswa[key].I++;
+        else if (c === 'S') bySiswa[key].S++;
+        else if (c === 'A') bySiswa[key].A++;
+      });
+      const siswaRows = Object.values(bySiswa).map((s, i) => {
+        const tot = s.H + s.I + s.S + s.A;
+        const pctSiswa = tot ? ((s.H / tot) * 100).toFixed(1) + '%' : '0%';
+        return `<tr>
+          <td style="border:1px solid #ccc; padding:4px; text-align:center; font-size:10px;">${i + 1}</td>
+          <td style="border:1px solid #ccc; padding:4px; font-size:10px;">${s.Nama}</td>
+          <td style="border:1px solid #ccc; padding:4px; text-align:center; font-size:10px;">${s.Kelas}</td>
+          <td style="border:1px solid #ccc; padding:4px; text-align:center; font-size:10px;">${s.H}</td>
+          <td style="border:1px solid #ccc; padding:4px; text-align:center; font-size:10px;">${s.I}</td>
+          <td style="border:1px solid #ccc; padding:4px; text-align:center; font-size:10px;">${s.S}</td>
+          <td style="border:1px solid #ccc; padding:4px; text-align:center; font-size:10px;">${s.A}</td>
+          <td style="border:1px solid #ccc; padding:4px; text-align:center; font-weight:bold; font-size:10px;">${pctSiswa}</td>
+        </tr>`;
+      }).join('');
       const table = `${summary}<table style="width:100%; border-collapse:collapse;"><thead><tr>
         <th style="border:1px solid #999; padding:5px; background:#ecfdf5; font-size:10px;">No</th>
-        <th style="border:1px solid #999; padding:5px; background:#ecfdf5; font-size:10px;">Tanggal</th>
         <th style="border:1px solid #999; padding:5px; background:#ecfdf5; font-size:10px;">Nama Siswa</th>
         <th style="border:1px solid #999; padding:5px; background:#ecfdf5; font-size:10px;">Kls</th>
-        <th style="border:1px solid #999; padding:5px; background:#ecfdf5; font-size:10px;">Kode</th>
-        <th style="border:1px solid #999; padding:5px; background:#ecfdf5; font-size:10px;">Keterangan</th>
-        <th style="border:1px solid #999; padding:5px; background:#ecfdf5; font-size:10px;">Validasi</th>
-      </tr></thead><tbody>${trs || '<tr><td colspan="7" style="text-align:center;padding:8px;">Tidak ada data kehadiran pada periode ini.</td></tr>'}</tbody></table>`;
+        <th style="border:1px solid #999; padding:5px; background:#ecfdf5; font-size:10px;">H</th>
+        <th style="border:1px solid #999; padding:5px; background:#ecfdf5; font-size:10px;">I</th>
+        <th style="border:1px solid #999; padding:5px; background:#ecfdf5; font-size:10px;">S</th>
+        <th style="border:1px solid #999; padding:5px; background:#ecfdf5; font-size:10px;">A</th>
+        <th style="border:1px solid #999; padding:5px; background:#ecfdf5; font-size:10px;">Persentase (%)</th>
+      </tr></thead><tbody>${siswaRows || '<tr><td colspan="8" style="text-align:center;padding:8px;">Tidak ada data kehadiran pada periode ini.</td></tr>'}</tbody></table>`;
       const sub = `${labelPeriode} | Kelas: ${fKls || 'Semua'} | Siswa: ${fSis || 'Semua'}`;
       doPrintHtml('REKAP KEHADIRAN SISWA', sub, table);
     }
